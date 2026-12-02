@@ -82,9 +82,25 @@ SERVICES = [
 ]
 BY_SLUG = {s["slug"]: s for s in SERVICES}
 
+OG = '''<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="{base}{page}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Green's Auto">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{base}{page}">
+<meta property="og:image" content="{base}assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{base}assets/og.jpg">'''
+
 PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
 
-def head(title, desc, extra=""):
+def head(title, desc, extra="", page=""):
+    og = OG.format(base="https://bilalnaveed20023.github.io/greens-auto/", page=page, title=title.replace('&','&amp;').replace('"','&quot;')+" | Green\'s Auto", desc=desc)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -94,6 +110,7 @@ def head(title, desc, extra=""):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0a0c0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{og}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -164,7 +181,7 @@ def service_page(s):
     faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
         {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in s["faqs"]]})
     extra = f'<script type="application/ld+json">{ld}</script>\n<script type="application/ld+json">{faq_ld}</script>'
-    h = head(s["title"], s["desc"], extra)
+    h = head(s["title"], s["desc"], extra, s["slug"]+".html")
     handle = "\n".join(f"<li>{x}</li>" for x in s["handle"])
     body = "\n".join(f"<p>{p}</p>" for p in s["body"])
     faqs = "\n".join(f"<details{' open' if i==0 else ''}><summary>{q}</summary><p>{a}</p></details>" for i,(q,a) in enumerate(s["faqs"]))
@@ -237,7 +254,7 @@ CATS = [("all","All work"),("restoration","Restoration"),("welding","Welding"),(
 
 def work_page():
     h = head("Our Work: Restorations, Welding, Wraps & Custom Builds",
-             "See recent restoration, welding, wrap and custom decal projects from Green's Auto in Garden City, MI.")
+             "See recent restoration, welding, wrap and custom decal projects from Green's Auto in Garden City, MI.", page="work.html")
     filters = "".join(f'<button type="button" class="chip{" is-on" if k=="all" else ""}" data-filter="{k}">{v}</button>' for k,v in CATS)
     tiles = "\n".join(
       f'<figure class="w" data-cat="{w["cat"]}" data-src="assets/photos/work/{w["file"]}" data-title="{w["title"]}"><figcaption><b>{w["note"]}</b><span>{w["title"]}</span></figcaption></figure>'
