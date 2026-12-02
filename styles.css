@@ -321,3 +321,11 @@ html.has-intro .nav{transition-delay:0s}
 .card__media .card__no{position:absolute;right:auto;left:20px;top:16px;z-index:2;color:#fff;text-shadow:0 1px 6px #000}
 .card__body{padding:28px 30px 34px}
 .card__body h3{margin-bottom:10px}
+
+/* compact service cards */
+.card__media{aspect-ratio:3/1}
+.card__body{padding:22px 26px 26px}
+.card__body h3{font-size:1.4rem;margin-bottom:8px}
+.card__body p{font-size:.97rem;line-height:1.5}
+.card__more{margin-top:12px}
+@media (max-width:640px){.card__media{aspect-ratio:16/7}}
