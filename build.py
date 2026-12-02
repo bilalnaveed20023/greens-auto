@@ -140,14 +140,17 @@ def foot():
 </html>
 '''
 
-def cta():
+QV = {"mechanical-repair":"repair","oil-brake-service":"oil-brake","classic-car-restoration":"restoration","welding-fabrication":"welding","vehicle-wraps":"wrap","custom-decals":"decals"}
+
+def cta(slug=None):
+    q = f"?service={QV[slug]}" if slug else ""
     return f'''<section class="cta reveal">
   <div class="wrap cta__in">
     <h2>Ready when you are.</h2>
     <p>Call for the fastest answer, or send us the details and we will get back to you.</p>
     <div class="hero__actions">
       <a class="btn btn--solid" href="tel:{TEL}">{PHONE_SVG} Call {PHONE}</a>
-      <a class="btn btn--ghost" href="index.html#visit">Request a quote</a>
+      <a class="btn btn--ghost" href="index.html{q}#visit">Request a quote</a>
     </div>
   </div>
 </section>
@@ -176,7 +179,7 @@ def service_page(s):
     <p class="lede">{s["intro"]}</p>
     <div class="hero__actions">
       <a class="btn btn--solid" href="tel:{TEL}">{PHONE_SVG} Call {PHONE}</a>
-      <a class="btn btn--ghost" href="index.html#visit">Get a free quote</a>
+      <a class="btn btn--ghost" href="index.html?service={QV[s["slug"]]}#visit">Get a free quote</a>
     </div>
   </div>
 </section>
@@ -215,7 +218,7 @@ def service_page(s):
     <div class="rels reveal">{related}<a class="rel" href="work.html"><span>See our work</span><i>&rarr;</i></a></div>
   </div>
 </section>
-''' + cta() + foot().replace("{EXTRA_JS}", "")
+''' + cta(s["slug"]) + foot().replace("{EXTRA_JS}", "")
     (ROOT / f'{s["slug"]}.html').write_text(page)
 
 # Portfolio slots. Add photos as assets/photos/work/<file>. Slots without a file stay as placeholders.

@@ -291,3 +291,21 @@ html.has-intro .intro{display:grid;place-items:center;position:fixed;inset:0;z-i
 @keyframes introOut{0%{transform:none}99%{transform:translateY(-100%);visibility:visible}100%{transform:translateY(-100%);visibility:hidden}}
 html.has-intro .hero .reveal{transition-delay:1.2s}
 html.has-intro .nav{transition-delay:0s}
+
+/* QUOTE FORM EXTRAS */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form__fields{display:grid;gap:18px}
+.form__fields[hidden],.form__ok[hidden]{display:none}
+.form__ok{padding:24px 0;display:grid;gap:16px;justify-items:start}
+.form__ok h3{font-size:2.2rem;color:var(--green)}
+.form__ok p{color:#c3c9bf}
+.form__note.is-err{color:#ff8d7a}
+.upload input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.upload__btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px dashed var(--line2);padding:14px 20px;color:var(--text)!important;transition:border-color .2s,color .2s}
+.upload__btn:hover{border-color:var(--green);color:var(--green)!important}
+.upload input:focus-visible+.upload__list,.upload input:focus-visible~*{outline:none}
+.upload__list{display:grid;gap:8px;margin-top:12px}
+.upload__list li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);padding:8px 12px;font-size:.95rem;color:var(--muted)}
+.upload__list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upload__list button{background:none;border:0;color:var(--text);font-size:1.3rem;cursor:pointer;line-height:1}
+.upload__list button:hover{color:var(--green)}

@@ -28,20 +28,4 @@ document.querySelectorAll('[data-photo]').forEach((el) => {
   el.textContent = (h >= 8 && h < 21) ? 'Open now · until 9pm · Garden City, MI' : 'Opens 8am daily · Garden City, MI';
 })();
 
-// Quote form -> mailto (no backend needed)
-const quote = document.getElementById('quote');
-if (quote) quote.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = e.target;
-  const name = f.name.value.trim();
-  const phone = f.phone.value.trim();
-  if (!name || !phone) { document.getElementById('formNote').textContent = 'Please add your name and phone number.'; return; }
-  const body = [
-    `Name: ${name}`, `Phone: ${phone}`, `Vehicle: ${f.vehicle.value.trim()}`,
-    `Service: ${f.service.value}`, '', f.message.value.trim()
-  ].join('\n');
-  location.href = `mailto:pgmotorhead@yahoo.com?subject=${encodeURIComponent('Quote request: ' + f.service.value)}&body=${encodeURIComponent(body)}`;
-  document.getElementById('formNote').textContent = 'Thanks! Your email app should open. You can also call 734-968-9290.';
-});
-
 const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
