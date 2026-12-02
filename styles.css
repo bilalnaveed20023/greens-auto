@@ -309,3 +309,5 @@ html.has-intro .nav{transition-delay:0s}
 .upload__list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .upload__list button{background:none;border:0;color:var(--text);font-size:1.3rem;cursor:pointer;line-height:1}
 .upload__list button:hover{color:var(--green)}
+.w figcaption{background:linear-gradient(transparent,rgba(10,12,10,.7) 35%,rgba(10,12,10,.95))!important;padding-top:56px!important}
+.w figcaption b{text-shadow:0 1px 6px #000}

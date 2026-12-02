@@ -223,15 +223,15 @@ def service_page(s):
 
 # Portfolio slots. Add photos as assets/photos/work/<file>. Slots without a file stay as placeholders.
 WORK = [
- dict(file="build-01.jpg", cat="restoration", title="Project title", note="Restoration"),
- dict(file="build-02.jpg", cat="welding", title="Project title", note="Welding"),
- dict(file="build-03.jpg", cat="wraps", title="Project title", note="Wrap"),
- dict(file="build-04.jpg", cat="restoration", title="Project title", note="Restoration"),
- dict(file="build-05.jpg", cat="decals", title="Project title", note="Decals"),
- dict(file="build-06.jpg", cat="repair", title="Project title", note="Repair"),
- dict(file="build-07.jpg", cat="wraps", title="Project title", note="Wrap"),
- dict(file="build-08.jpg", cat="welding", title="Project title", note="Welding"),
- dict(file="build-09.jpg", cat="restoration", title="Project title", note="Restoration"),
+ dict(file="build-01.jpg", cat="restoration", title="Classic garage lineup", note="Restoration"),
+ dict(file="build-02.jpg", cat="welding", title="Metal fabrication", note="Welding"),
+ dict(file="build-03.jpg", cat="wraps", title="Custom wrap", note="Wrap"),
+ dict(file="build-04.jpg", cat="restoration", title="Classic in the bay", note="Restoration"),
+ dict(file="build-05.jpg", cat="decals", title="Stripes and graphics", note="Decals"),
+ dict(file="build-06.jpg", cat="repair", title="Engine service", note="Repair"),
+ dict(file="build-07.jpg", cat="wraps", title="Matte finish wrap", note="Wrap"),
+ dict(file="build-08.jpg", cat="welding", title="Weld repair", note="Welding"),
+ dict(file="build-09.jpg", cat="restoration", title="Vintage pair", note="Restoration"),
 ]
 CATS = [("all","All work"),("restoration","Restoration"),("welding","Welding"),("wraps","Wraps"),("decals","Decals"),("repair","Repair")]
 
