@@ -31,7 +31,7 @@ h3{font-size:1.55rem;letter-spacing:.02em}
 
 /* NAV */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.is-solid{background:rgba(10,12,10,.92);border-color:var(--line)}
+.nav.is-solid{background:rgba(10,12,10,.99);border-color:var(--line)}
 .nav__in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--green)}
 .brand img{height:44px;width:auto}
@@ -329,3 +329,15 @@ html.has-intro .nav{transition-delay:0s}
 .card__body p{font-size:.97rem;line-height:1.5}
 .card__more{margin-top:12px}
 @media (max-width:640px){.card__media{aspect-ratio:16/7}}
+
+.form,#quote{scroll-margin-top:104px}
+@media (max-width:640px){
+  .callbar{left:50%;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));width:auto;white-space:nowrap;
+    background:#101410;color:var(--text);border:1px solid rgba(25,181,82,.7);border-radius:999px;
+    padding:12px 22px;font-size:1.05rem;letter-spacing:.06em;gap:9px;
+    box-shadow:0 8px 24px rgba(0,0,0,.55);
+    transform:translate3d(-50%,24px,0);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s ease}
+  .callbar svg{width:18px;height:18px;stroke:var(--green)}
+  .callbar.is-on{transform:translate3d(-50%,0,0);opacity:1;pointer-events:auto}
+  .foot{padding-bottom:110px}
+}

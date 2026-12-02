@@ -29,3 +29,23 @@ document.querySelectorAll('[data-photo]').forEach((el) => {
 })();
 
 const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+// Land on hash targets reliably (layout shifts from fonts/images can push them off after load)
+if (location.hash.length > 1) {
+  const go = () => { const t = document.querySelector(location.hash); if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  addEventListener('load', () => { go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); setTimeout(go, 400); });
+}
+
+// Floating call button: show after the first screen, hide while the quote form is on screen
+(function () {
+  const bar = document.querySelector('.callbar');
+  if (!bar) return;
+  let nearForm = false;
+  const update = () => bar.classList.toggle('is-on', scrollY > 420 && !nearForm);
+  const form = document.getElementById('visit');
+  if (form && 'IntersectionObserver' in window) {
+    new IntersectionObserver((e) => { nearForm = e[0].isIntersecting; update(); }, { rootMargin: '0px 0px -30% 0px' }).observe(form);
+  }
+  addEventListener('scroll', update, { passive: true });
+  update();
+})();

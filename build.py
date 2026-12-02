@@ -167,7 +167,7 @@ def cta(slug=None):
     <p>Call for the fastest answer, or send us the details and we will get back to you.</p>
     <div class="hero__actions">
       <a class="btn btn--solid" href="tel:{TEL}">{PHONE_SVG} Call {PHONE}</a>
-      <a class="btn btn--ghost" href="index.html{q}#visit">Request a quote</a>
+      <a class="btn btn--ghost" href="index.html{q}#quote">Request a quote</a>
     </div>
   </div>
 </section>
@@ -196,7 +196,7 @@ def service_page(s):
     <p class="lede">{s["intro"]}</p>
     <div class="hero__actions">
       <a class="btn btn--solid" href="tel:{TEL}">{PHONE_SVG} Call {PHONE}</a>
-      <a class="btn btn--ghost" href="index.html?service={QV[s["slug"]]}#visit">Get a free quote</a>
+      <a class="btn btn--ghost" href="index.html?service={QV[s["slug"]]}#quote">Get a free quote</a>
     </div>
   </div>
 </section>
